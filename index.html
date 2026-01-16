@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Abbas | Creative Portfolio</title>
+
+<style>
+:root{
+    --bg:#0b1020;
+    --card:#111936;
+    --accent:#7dd3fc;
+    --text:#e5e7eb;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+/* SIDE NAV */
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    height:100%;
+    width:90px;
+    background:#050816;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding-top:25px;
+    z-index:1000;
+}
+
+.sidebar h2{
+    color:var(--accent);
+    font-size:22px;
+    margin-bottom:40px;
+}
+
+.sidebar a{
+    color:#9ca3af;
+    text-decoration:none;
+    margin:18px 0;
+    transform:rotate(-90deg);
+    font-size:14px;
+    transition:0.3s;
+}
+
+.sidebar a:hover{
+    color:var(--accent);
+}
+
+/* MAIN */
+main{
+    margin-left:90px;
+}
+
+/* HERO */
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:0 10%;
+}
+
+.hero-content{
+    max-width:650px;
+}
+
+.hero h1{
+    font-size:50px;
+    line-height:1.2;
+}
+
+.hero span{
+    color:var(--accent);
+}
+
+.hero p{
+    margin:20px 0 35px;
+    line-height:1.7;
+    color:#cbd5f5;
+}
+
+.hero button{
+    padding:14px 36px;
+    background:transparent;
+    border:2px solid var(--accent);
+    color:var(--accent);
+    font-size:16px;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.hero button:hover{
+    background:var(--accent);
+    color:#050816;
+}
+
+/* SECTIONS */
+section{
+    padding:100px 10%;
+}
+
+.section-title{
+    font-size:34px;
+    margin-bottom:50px;
+    color:var(--accent);
+}
+
+/* ABOUT */
+.about-grid{
+    display:grid;
+    grid-template-columns:1.2fr 0.8fr;
+    gap:50px;
+}
+
+.about-box{
+    background:var(--card);
+    padding:35px;
+    border-radius:22px;
+    transition:0.4s;
+}
+
+.about-box:hover{
+    transform:translateY(-8px);
+}
+
+/* SKILLS */
+.skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:25px;
+}
+
+.skill{
+    background:var(--card);
+    padding:25px;
+    text-align:center;
+    border-radius:18px;
+    transition:0.4s;
+}
+
+.skill:hover{
+    transform:scale(1.08);
+    background:#16225a;
+}
+
+/* PROJECTS */
+.projects-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.project{
+    background:var(--card);
+    padding:30px;
+    border-radius:25px;
+    position:relative;
+    overflow:hidden;
+}
+
+.project::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at top right, rgba(125,211,252,0.25), transparent 70%);
+    opacity:0;
+    transition:0.4s;
+}
+
+.project:hover::after{
+    opacity:1;
+}
+
+.project h4{
+    color:var(--accent);
+    margin-bottom:12px;
+}
+
+/* CONTACT */
+.contact-box{
+    background:linear-gradient(135deg,#0ea5e9,#7dd3fc);
+    padding:60px;
+    border-radius:30px;
+    color:#050816;
+    text-align:center;
+}
+
+.contact-box a{
+    display:inline-block;
+    margin-top:20px;
+    padding:14px 40px;
+    background:#050816;
+    color:white;
+    text-decoration:none;
+    border-radius:30px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .sidebar{
+        width:70px;
+    }
+    main{
+        margin-left:70px;
+    }
+    .about-grid{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>A</h2>
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#skills">SKILLS</a>
+    <a href="#projects">WORK</a>
+    <a href="#contact">CONTACT</a>
+</div>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Muhammad <span>Abbas</span></h1>
+        <p>
+            BS Software Engineering student focused on creative web development,
+            problem solving, and building meaningful digital experiences.
+        </p>
+        <button onclick="go('contact')">Let’s Work</button>
+    </div>
+</section>
+
+<section id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid">
+        <div class="about-box">
+            I am a software engineering student with a strong interest in
+            modern web development and programming. I enjoy turning ideas
+            into interactive and clean digital products.
+        </div>
+        <div class="about-box">
+            <strong>Education</strong><br><br>
+            BS Software Engineering<br>
+            Programming · Web Technologies · Software Design
+        </div>
+    </div>
+</section>
+
+<section id="skills">
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid">
+        <div class="skill">Web Development</div>
+        <div class="skill">C++</div>
+        <div class="skill">C#</div>
+        <div class="skill">Python</div>
+        <div class="skill">Canva</div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+        <div class="project">
+            <h4>Portfolio Website</h4>
+            <p>Creative personal portfolio with animations and transitions.</p>
+        </div>
+        <div class="project">
+            <h4>Web Applications</h4>
+            <p>Modern responsive websites using clean UI and UX principles.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="contact-box">
+        <h2>Let’s build something together</h2>
+        <p>Open to learning, collaboration, and new opportunities.</p>
+        <a href="mailto:your-email@example.com">Contact Me</a>
+    </div>
+</section>
+
+</main>
+
+<script>
+function go(id){
+    document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
